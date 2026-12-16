@@ -66,6 +66,8 @@ The notebooks download the datasets in the `data` folder the first time you run 
 
 - [Generate a Jupyter kernel for the workshop](KERNEL.md) (for maintainers)
 
-## Attribution
+## Licence and attribution
+
+This repository is released under the [MIT License](LICENSE), except for the material below, which keeps its original licence.
 
 The notebooks are adapted from the [TensorFlow tutorials](https://www.tensorflow.org/tutorials), Copyright The TensorFlow Authors, licensed under the [Apache License, Version 2.0](LICENSES/Apache-2.0.txt). The transfer learning notebook has portions Copyright (c) 2017 François Chollet, [MIT License](LICENSES/MIT-Chollet.txt). The code was rewritten for PyTorch and the text modified by NeSI/REANNZ.

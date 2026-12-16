@@ -51,4 +51,3 @@ Errors of the original notebooks fixed on the way:
   - Ubuntu 22.04 has Python 3.10, which is too old for `requirements.lock.txt`: use `requirements.txt` or a newer base image.
 - [ ] Check the timings in the training environment. Reduce the 15 epochs of notebook 2 if it is too slow.
 - [ ] Check that the OnDemand screenshots in the README are still up to date.
-- [ ] Choose a licence for the repository.
