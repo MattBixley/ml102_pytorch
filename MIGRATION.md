@@ -13,7 +13,7 @@ Source: [nesi/ml102_workshop](https://github.com/nesi/ml102_workshop), commit `8
 | `cnn`, `segmentation` | converted, run |
 | `examples/` | converted; `train_model.py` tested for 1 epoch on CPU, `train_model.sl` not tested |
 | `KERNEL.md` | rewritten, **not tested on Mahuika** |
-| Training environment container | not started |
+| Training environment container | [built and tested locally](https://github.com/MattBixley/training-environment-jupyter-ml102-pytorch-app), not released or deployed |
 
 Tested with PyTorch 2.15.0, torchvision 0.29.2 and Python 3.12, on a laptop limited to 4 CPU threads:
 
@@ -43,11 +43,6 @@ Errors of the original notebooks fixed on the way:
 ## To do
 
 - [ ] Create the virtual environment on Mahuika (see [KERNEL.md](KERNEL.md)), check its path in `04_slurm_jobs` and `examples/train_model.sl`, and run both jobs on a GPU.
-- [ ] Update the container, [training-environment-jupyter-ml102-app](https://github.com/nesi/training-environment-jupyter-ml102-app):
-  - install the CPU version of PyTorch (`--index-url https://download.pytorch.org/whl/cpu`) to keep the CUDA libraries out of the image,
-  - replace `/var/lib/tensorflow_datasets` with `/var/lib/oxford-iiit-pet` (the folder must contain `images` and `annotations`), keep `/var/lib/flower_photos`,
-  - include the MobileNet V3 weights and set `TORCH_HOME`,
-  - set `OMP_NUM_THREADS` to the number of CPUs of the session, as PyTorch may otherwise start one thread per core of the host,
-  - Ubuntu 22.04 has Python 3.10, which is too old for `requirements.lock.txt`: use `requirements.txt` or a newer base image.
-- [ ] Check the timings in the training environment. Reduce the 15 epochs of notebook 2 if it is too slow.
+- [ ] Release the [container](https://github.com/MattBixley/training-environment-jupyter-ml102-pytorch-app) and add it to the training environment.
+- [ ] Check the timings in the training environment. In the container limited to 3 CPUs on a laptop, notebook 2 takes 15 min and notebook 3 takes 5 min. Reduce the 15 epochs of notebook 2 if it is too slow.
 - [ ] Check that the OnDemand screenshots in the README are still up to date.
